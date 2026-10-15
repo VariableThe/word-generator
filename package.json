@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
+    "capture:pdf": "node scripts/capture-page-to-pdf.mjs",
     "start": "next start",
     "lint": "eslint",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
@@ -17,6 +18,8 @@
     "clsx": "^2.1.1",
     "next": "16.1.7",
     "next-themes": "^0.4.6",
+    "pdf-lib": "^1.17.1",
+    "playwright": "^1.60.0",
     "radix-ui": "^1.4.3",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",

@@ -11,6 +11,9 @@
 # testing
 /coverage
 
+# generated captures
+/captures
+
 # next.js
 /.next/
 /out/

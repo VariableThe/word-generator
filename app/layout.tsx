@@ -1,15 +1,19 @@
-import { Geist, Geist_Mono, Oxanium } from "next/font/google"
+import { JetBrains_Mono } from "next/font/google"
+import type { Metadata } from "next"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
 
-const oxanium = Oxanium({subsets:['latin'],variable:'--font-sans'})
-
-const fontMono = Geist_Mono({
+const jetBrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-jetbrains-mono",
 })
+
+export const metadata: Metadata = {
+  title: "Word Generator",
+  description: "A minimal random word generator by part of speech.",
+}
 
 export default function RootLayout({
   children,
@@ -20,7 +24,11 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", oxanium.variable)}
+      className={cn(
+        "antialiased",
+        jetBrainsMono.variable,
+        "font-sans"
+      )}
     >
       <body>
         <ThemeProvider>{children}</ThemeProvider>
