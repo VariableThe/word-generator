@@ -144,9 +144,24 @@ function randomItem(items: string[]) {
   return items[Math.floor(Math.random() * items.length)]
 }
 
+// Fisher-Yates: every ordering is equally likely. Sorting with a random
+// comparator is not uniform and favours words near the start of each list.
+function shuffle(items: string[]) {
+  const shuffled = [...items]
+
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1))
+    const current = shuffled[index]
+    shuffled[index] = shuffled[swapIndex]
+    shuffled[swapIndex] = current
+  }
+
+  return shuffled
+}
+
 function generateWords(count: number, type: WordType) {
   const pool = type === "mixed" ? Object.values(words).flat() : words[type]
-  const shuffled = [...pool].sort(() => Math.random() - 0.5)
+  const shuffled = shuffle(pool)
 
   return Array.from(
     { length: count },
